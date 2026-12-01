@@ -676,6 +676,106 @@
 .wtui-up{margin-top:8px;font-size:13px;background:#fff;border-radius:10px;padding:7px 10px;}
 .wtui-ng{margin-top:10px;background:#FCEBEB;color:#A32D2D;border-radius:10px;padding:10px 12px;}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<style id="waRenew">
+  /* ===== 2026-12-01 見た目の作り替え =====
+     新しい HP（hp.html）と同じ色と書体にそろえる。青紫 #5128C8 を軸に、地は温かい薄いグレー、白いカードを余白多めに。
+     前の作りの変数名（--teal・--o・--p…）はそのまま、中身だけを差し替える（各画面の部品はこの変数で色を取っている） */
+  :root{
+    --wa-pri:#5128C8;--wa-pri-d:#3B1C99;--wa-pale:#ECE8F7;--wa-beige:#EFE9E2;
+    --teal:#5128C8;--teal-d:#3B1C99;--teal-l:#8E74E0;--accent:#5128C8;
+    --o:#7B5CDB;--p:#5128C8;--b:#5128C8;--g:#3E9E74;--c:#6F52D6;
+    --bg:#F4F3F1;--card:#FFFFFF;--line:#DDDAD6;--line2:#F3F1EE;
+    --tx:#2F2B36;--tx2:#55515C;--tx3:#8E8A93;
+    --amber:#C98A1B;--pink:#5128C8;--blue:#5128C8;
+    --radius:16px;--shadow:0 1px 2px rgba(47,43,54,.04);
+    --f-wa:'M PLUS Rounded 1c','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif;
+    --f-en:'Nunito Sans','M PLUS Rounded 1c','Helvetica Neue',Arial,sans-serif;
+  }
+  body{font-family:var(--f-wa);font-weight:500;background:var(--bg);color:var(--tx);letter-spacing:.02em;}
+  input,select,textarea{border-color:var(--line);border-radius:10px;}
+  input:focus,select:focus,textarea:focus{border-color:var(--wa-pri);box-shadow:0 0 0 3px var(--wa-pale);}
+  b,strong{font-weight:700;}
+  :focus-visible{outline:2px solid var(--wa-pri);outline-offset:2px;}
+
+  /* ボタン：グラデーションをやめて青紫1色に */
+  .btn{background:var(--wa-pri);border-radius:12px;font-weight:700;letter-spacing:.04em;}
+  .btn:hover{background:var(--wa-pri-d);}
+  .btn.sec{background:#fff;color:var(--wa-pri);border:1.5px solid var(--wa-pri);}
+  .btn.sec:hover{background:var(--wa-pale);}
+  .link,.sec-more,.pback{color:var(--wa-pri);}
+
+  /* カード：花びら形の角と色の線をやめ、白い板に細い線 */
+  .card,.card.petal-o,.card.petal-p,.card.petal-b,.card.petal-g,.card.petal-c{
+    border-radius:16px;border:1px solid var(--line);border-left:1px solid var(--line);box-shadow:var(--shadow);padding:18px;}
+  h2.sec{font-weight:700;letter-spacing:.04em;}
+  h2.sec::before{display:none;}
+  h2.sec .secico{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px;
+    background:var(--wa-pale);color:var(--wa-pri);flex-shrink:0;}
+  .chip{background:var(--line2);border-color:var(--line);}
+  .post .ic{background:var(--wa-pale)!important;}
+
+  /* 上の帯 */
+  .topbar{background:#fff;border-bottom:1px solid var(--line);box-shadow:none;}
+  .wamark{font-family:var(--f-wa);font-weight:800;font-size:17px;color:var(--tx);letter-spacing:.06em;white-space:nowrap;flex-shrink:0;}
+  .wamark b{font-family:var(--f-en);color:var(--wa-pri);font-weight:800;margin-left:1px;}
+  .topbar .out{background:#fff;border:1px solid var(--line);color:var(--tx2);border-radius:10px;}
+
+  /* ロゴ（ログイン画面） */
+  .wabrand{display:flex;flex-direction:column;align-items:center;gap:6px;}
+  .wabrand svg{width:72px;height:72px;}
+  .wabrand .pt{opacity:1;}
+  .wabrand-t{font-family:var(--f-wa);font-weight:800;font-size:30px;letter-spacing:.08em;color:var(--tx);}
+  .wabrand-t b{font-family:var(--f-en);color:var(--wa-pri);font-weight:800;}
+  .wabrand-s{font-size:12.5px;color:var(--tx2);letter-spacing:.12em;}
+
+  /* 下のタブ（スマホ）・左のナビ（PC） */
+  .tabbar{background:#fff;border-top:1px solid var(--line);}
+  .tabbar button{color:var(--tx3);font-size:10.5px;font-weight:700;}
+  .tabbar button .e{display:flex;align-items:center;justify-content:center;height:24px;}
+  .tabbar button .e svg{width:23px;height:23px;}
+  .tabbar button.on,.tabbar button[class*="t-"].on{color:var(--wa-pri);}
+  .tabbar button::after{background:var(--wa-pri);}
+  .tbadge{background:#D9434E;}
+  .sidenav .sn .e{display:flex;align-items:center;}
+  .sidenav .sn .e svg{width:21px;height:21px;}
+  .sidenav .sn.on,.sidenav .sn[class*="t-"].on{background:var(--wa-pri);color:#fff;}
+  .sidenav .sn:hover{background:var(--wa-pale);}
+  .sidenav .sn.on:hover{background:var(--wa-pri-d);}
+  .sidenav{border:1px solid var(--line);box-shadow:none;}
+
+  /* ホームのまとめ */
+  .hbadge{display:inline-block;min-width:20px;padding:0 6px;border-radius:99px;background:#D9434E;color:#fff;
+    font-size:11px;font-weight:800;line-height:20px;text-align:center;margin-left:4px;}
+  .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:none;border:none;
+    border-top:1px solid var(--line2);padding:11px 2px;text-align:left;color:var(--tx);font-size:14px;}
+  .hrow:first-of-type{border-top:none;}
+  .hrow-t{flex:1;min-width:0;font-weight:600;display:flex;align-items:center;gap:6px;overflow:hidden;text-overflow:ellipsis;}
+  .hrow-d{color:var(--tx3);font-size:12px;flex-shrink:0;}
+  .hrow .new,.post .new{background:var(--wa-pri);}
+  .hdm-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;}
+  .hdm-row>div{flex:1;min-width:180px;}
+  .hdm-go{width:auto!important;padding:10px 16px;}
+  @media(max-width:480px){.hdm-row>div{min-width:0;flex-basis:100%;}.hdm-go{width:100%!important;}}
+
+  .bloom-empty svg{opacity:.5;}
+  .fab,#waHelpFab{background:var(--wa-pri)!important;}
+  .langtg span.on{background:var(--wa-pri);}
+  /* 上の帯：花のボタンは下のタブと同じ役目なので出さず、文字のロゴを左に */
+  .topbar .bloom{display:none;}
+  .topbar .wamark{order:-1;margin-right:auto;}
+  /* 登降園の QR（カードと大きな札）も青紫に */
+  .qrc-open{border-color:var(--line);background:var(--wa-pale);}
+  .qrc-open-ic{background:var(--wa-pri);}
+  .qrc-open-ar{color:var(--wa-pri);}
+  .qrc{background:linear-gradient(155deg,#3B1C99 0%,#5128C8 50%,#7B5CDB 100%);box-shadow:0 20px 44px rgba(59,28,153,.3);}
+
+  @media(min-width:860px){
+    body{background:var(--bg);}
+    .topbar{border:1px solid var(--line);border-top:none;}
+  }
+</style>
 </head>
 <body>
 <div class="phone">
@@ -1445,12 +1545,13 @@ function resetDemo(){
 /* =========================================================================
    RENDER
    ========================================================================= */
-var tab='school', authView='login', resetSent=false;
+var tab='home', authView='login', resetSent=false;
 
 /* 園とつながっていなくても使える。未来WAは一般の保護者向けにも開いている */
-function isGuest(){return sessionStorage.getItem('cocoas_wa_guest')==='1';}
+function isGuest(){return false;}
 var lastTab=null;
 function render(){
+  tab=waTabFix(tab);
   setTimeout(function(){try{wtuiWire();}catch(e){}},0);
   var c=sessionChild();
   /* 上の帯「デモ版（プロトタイプ）｜ログイン・データはこの端末内のみ」は、園とつながっていないときだけ出す。
@@ -1459,7 +1560,8 @@ function render(){
   var ribbon=document.querySelector('.demo-ribbon');
   if(ribbon)ribbon.style.display=waSrvOn()?'none':'';
   /* 描き終わったあとに、画面の文字を英語へ差し替える（日本語のときは何もしない） */
-  setTimeout(function(){try{langApply(document.body);langToggleWire();}catch(e){}},0);
+  /* 見出しの絵文字を線の絵に替えるのは、英語に差し替えたあと（辞書は絵文字つきの文で引くため） */
+  setTimeout(function(){waSecIcons(document);try{langApply(document.body);langToggleWire();}catch(e){}waSecEmojiOff(document);},0);
   if(!c&&!isGuest()){
     /* ログインはできている（このタブにトークンがある）のに、このご家庭の控えがまだ手元に無いあいだは、
        ログイン画面ではなく「読み込み中」／「読み込めませんでした」を出す（waFirstHTML の説明を参照） */
@@ -1484,7 +1586,6 @@ function render(){
     return;
   }
   /* つながっていないのにスクールを開こうとしたら、ストアへ寄せる（白紙を出さない） */
-  if(!c&&tab==='school'&&typeof linkHTML!=='function')tab='store';
   /* 出欠の連絡や購入は別の画面で保存されるので、画面を作る前にまとめて数える */
   try{ptSync();}catch(e){}
   document.getElementById('root').innerHTML=portalHTML(c);
@@ -1513,9 +1614,9 @@ function waVerLabel(v){ var m=String(v||'').match(/^(\d{4}-\d{2}-\d{2})/); retur
    規約の版を上げると、もう一度ご同意をいただく形になる。
    こちらを上げても、ご同意はやり直さない。やり直すと
    「スポンサー・キャンペーンのお知らせを受け取る」の設定が黙って消えるため。 */
-var WA_NOTICE_VER='2026-08-19.2';
+var WA_NOTICE_VER='2026-12-01';
 /* 版を上げたときに、次に開いた方へ一度だけお出しする文。 */
-var WA_NOTICE_TEXT='ご案内の書き方を変えました（園の預かり先にも保存する旨を書き足しています）。緊急のご連絡の案内は、出欠・連絡の画面に移しました。未来WAの説明は、園からお届けするものを先に書く形にしました。';
+var WA_NOTICE_TEXT='未来WAを作り替えました。タブを「ホーム・連絡・お知らせ・特集・マイページ」の5つにまとめ、ストア・あそぶ・まなぶ・つながる（イベント・コミュニティ）は終わりにしました。ご案内の文も今の機能に合わせています。';
 var WA_OPERATOR='合同会社Vista';
 /* 保有個人データについて、事業者の名称・所在地・代表者名を
    お客さまが知り得る状態に置く必要がある（個人情報保護法32条）。
@@ -1695,19 +1796,18 @@ function consentHTML(){
   if(consentDoc)return legalHTML(consentDoc);
   var c=(typeof sessionChild==='function')?sessionChild():null;
   return '<div class="login-wrap" style="max-width:520px;">'
-    +'<div class="brand"><div class="logo"><img src="'+WA_LOGO+'" alt="未来WA"></div>'
+    +'<div class="brand"><div class="logo">'+waBrandHTML()+'</div>'
       +'<h1 style="font-size:19px;margin-top:14px;">未来WAのご利用にあたって</h1>'
       +'<div class="sub" style="margin-top:6px;">'+(c?'<span data-nolang="1">'+esc(childFullName(c))+'</span><span> さんのご登録</span>':'はじめる前に')+'</div></div>'
 
     +'<div class="card" style="margin-top:4px;">'
       +'<div style="font-size:13.5px;line-height:1.9;">'
-      +'未来WAは、園から保護者の方へお届けするための保育コミュニティサービスです。<br><br>'
-      +'提携園にご通園のご家庭には、園からのおたより、園からの個人メッセージ、'
-      +'出欠・連絡、成長の記録、Miralink File（園からの書類・資料）、イベントのお知らせが、提携園から共有されます。'
-      +'出欠・連絡は、この画面から園へお送りいただけます。<br><br>'
-      +'あわせて、お子さまに合わせた教育・育児コンテンツ、ショップ（ご購入・レンタル）、'
-      +'イベント、コミュニティをご利用いただけます。'
-      +'園とつながっていない方も、この部分はお使いいただけます。</div></div>'
+      /* 2026-12-01 ストア・イベント・コミュニティを外したので、ご案内も今の機能に合わせた（WA_NOTICE_VER を上げた。規約の本文は変えていない） */
+      +'未来WAは、園と保護者の方をつなぐ連絡のサービスです。<br><br>'
+      +'提携園にご通園のご家庭には、園からのおたより・お知らせ、園との個別のメッセージ、出欠・連絡、連絡帳、'
+      +'成長の記録、園のカレンダー、保育料のご請求、写真、Miralink File（園からの書類・資料）が、提携園から共有されます。'
+      +'出欠・連絡と連絡帳は、この画面から園へお送りいただけます。<br><br>'
+      +'あわせて「特集」で、子育て・保育に関わる事業者の取り組みをご紹介します。</div></div>'
     /* 「緊急のご連絡には使えません」の枠は、ご依頼により外した（2026-08-17）。
        規約 第3条2項には同じ内容が残っている（本文は変えていない）。 */
 
@@ -1716,10 +1816,8 @@ function consentHTML(){
       'お子さまのお名前・生年月日・所属園、出欠や成長の記録、'
       +'<b>アレルギーや体調などの健康に関する情報</b>をお預かりします。')
     +cPoint('2','お渡しする先',
-      '未来WAには、保育にまつわる物品の購入・レンタルのサービスがあります。'
-      +'ご購入いただくと、発送のために<b>販売者の方</b>へ、お届け先の情報を共有していただくことがあります。<br>'
-      +'また、子どもイベントやコミュニティのご案内も行っています。'
-      +'イベント等にお申し込みいただくと、受付のために<b>主催者</b>へ、必要な情報が共有されることがあります。')
+      'お預かりした情報は、お子さまが通う<b>園</b>と、未来WAを運営する当社が扱います。'
+      +'写真や保育料をカードでお支払いいただくときは、決済のために<b>決済代行会社</b>へ必要な情報をお渡しします。')
     +cPoint('3','広告・掲載',
       /* 「『広告』『PR』などと表示します」の一文は、ご依頼により外した（2026-08-17）。
          規約 第17条1項には残っているが、実際の掲載に「広告」「PR」の印を出す作りは
@@ -1730,7 +1828,7 @@ function consentHTML(){
        やっていることは「どの記事が何回開かれたか」を数えているだけ。
        前の文の「匿名のID」が何を指すのか分からなかったので、言い換えた。 */
     +cPoint('4','ご利用状況の記録',
-      'どの記事がよく読まれているかを数えて、記事選びの改善に使います。'
+      'どのお知らせや画面がよく見られているかを数えて、改善に使います。'
       +'<b>お名前・メールアドレス・電話番号は使いません。</b>'
       +'どなたのものか分からない符号（数字の並び）で数えているため、'
       +'記録から個人をたどることはできません。')
@@ -1738,9 +1836,9 @@ function consentHTML(){
        2026-08-17 に園との受け渡しを動かしたので、
        「ブラウザの中だけ」はもう本当ではない。 */
     +cPoint('5','データの置き場所',
-      'お気に入り・保存した記事・閲覧の履歴は、お使いの<b>ブラウザの中だけ</b>に保存しています。'
+      '言葉の切り替えなど、この端末だけで使う設定は、お使いの<b>ブラウザの中だけ</b>に保存しています。'
       +'この端末から出ません。<br>'
-      +'提携園にご通園の場合、<b>出欠・連絡、園とのメッセージ、ご購入・お申し込み</b>は、'
+      +'提携園にご通園の場合、<b>出欠・連絡、連絡帳、園とのメッセージ、写真のご購入</b>は、'
       +'園にお届けする必要があるため、園のサーバにも保存します。'
       +'保存先の国など、詳しいことはプライバシーポリシーに書いています。')
 
@@ -2045,7 +2143,7 @@ function loginHTML(){
   return '<div class="login-wrap">'
     /* ログイン前でも英語に切り替えられるように（外国人の保護者はここで詰まる） */
     +'<div style="text-align:right;margin-bottom:6px;">'+langToggleHTML()+'</div>'
-    +'<div class="brand"><div class="logo"><img src="'+WA_LOGO+'" alt="未来WA 〜保育をもっと自由に〜"></div>'+(waSchoolSet()?'<div class="sub" style="margin-top:8px;">'+esc(waSchoolSet())+'</div>':'')+'</div>'
+    +'<div class="brand"><div class="logo">'+waBrandHTML()+'</div>'+(waSchoolSet()?'<div class="sub" style="margin-top:8px;">'+esc(waSchoolSet())+'</div>':'')+'</div>'
     +'<div class="err" id="loginErr"></div>'
     /* 園コードが分からないとき（住所を打って来た・案内の二次元コードを使っていない）は、ここで聞く */
     /* ★園コードの欄はなくした（2026-10-24 安田さん）。メールアドレスとパスワードだけで入れる */
@@ -2053,10 +2151,9 @@ function loginHTML(){
     +'<div class="field"><label>パスワード</label><input id="li_pw" type="password" placeholder="パスワード" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"></div>'
     +'<button class="btn" id="li_go">ログイン</button>'
     +'<div style="text-align:center;margin-top:12px;"><button class="link" id="li_forgot">パスワードをお忘れですか？</button></div>'
-    +'<div style="text-align:center;margin-top:10px;"><a href="creator.html" style="font-size:11.5px;color:var(--tx3);">教育者・教育事業者の方はこちら</a></div>'
-    +'<div class="divider">園とつながっていない方</div>'
-    +'<button class="btn sec" id="li_guest">まずは教材だけ見てみる</button>'
-    +'<div class="muted" style="text-align:center;margin-top:8px;font-size:11.5px;">アカウントは園がお作りします</div>'
+    +'<div class="muted" style="text-align:center;margin-top:18px;font-size:12px;line-height:1.8;">はじめての方は、園からお渡しする<b>登録用の QR コード</b>を<br>スマホのカメラで読み取ると登録できます。</div>'
+    /* はじめての方：園から受け取った登録用の QR をここからも読める（2026-12-01） */
+    +qrScanBtnHTML()
     /* テスト用アカウントの一覧は、連絡先がまだ手つかずのときだけ出します。
        園が実際のご家庭を入れた端末では、ログインの前に
        園児のお名前・クラス・保護者のメールアドレスを一切表示しません。 */
@@ -3304,18 +3401,21 @@ function linkHTML(){
        園の画面と同じ「デイリーレポート」にそろえた（2026-09-16 安田さんのご依頼・image7）。 */
     +[['📮','園からのおたより・デイリーレポートが届く'],['💬','先生と直接やりとりできる'],
       ['📅','欠席・遅刻・送迎時間の変更をアプリから連絡できる'],['🌱','身長・体重の記録が見られる'],
-      ['📁','Miralink File（園からの書類と記入例）がいつでも見られる'],['🎪','園のイベントのお知らせが届く'],
-      ['🛍️','先生が選んだ教材と、園指定の用品が買える']]
+      ['📁','Miralink File（園からの書類と記入例）がいつでも見られる'],['🧾','保育料のご請求の確認とカード払い'],
+      ['📷','園の行事の写真を見て、買える']]
       .map(function(x){return '<div style="display:flex;gap:10px;align-items:center;font-size:13.5px;">'
         +'<span style="font-size:19px;">'+x[0]+'</span>'+esc(x[1])+'</div>';}).join('')
     +'</div>'
     +'<div style="margin-top:16px;padding:13px 15px;background:var(--bg);border-radius:11px;line-height:1.8;font-size:13px;">'
       +'<div style="font-weight:700;margin-bottom:5px;">ご利用の始めかた</div>'
-      +'アカウントは園がお作りします。園から、ログイン用のメールアドレスと'
-      +'はじめのパスワードをお受け取りください。'
+      +'園からお渡しする<b>登録用の QR コード</b>をスマホのカメラで読み取ると、お子さまと結びついた形で登録できます。'
+      +'園から招待メールが届いた方は、メールのボタンからも登録できます。'
       +'<div class="muted" style="margin-top:8px;font-size:11.5px;">'
       +'まだお受け取りでない場合は、園にお問い合わせください。'
       +'はじめてログインしたときに、ご自身のパスワードに変えていただきます。</div>'
+      /* 園から登録用の QR を受け取ったご家庭は、ここから読める（2026-12-01） */
+      +'<div style="margin-top:10px;">園から登録用の QR コードを受け取った方は、スマホのカメラで読むか、下のボタンから読み取ってください。</div>'
+      +qrScanBtnHTML()
     +'</div>'
     +'<div class="muted" style="margin-top:10px;font-size:11.5px;">デモ版では、ログイン画面からお子さまを選ぶとつながった状態になります。</div>'
     +'</div>';
@@ -3740,6 +3840,12 @@ function langToggleHTML(){
 function langToggleWire(){ var b=document.getElementById('langTg'); if(b)b.onclick=function(){ langSet(langNow()==='en'?'ja':'en'); }; }
 /* 英語の辞書。鍵は日本語そのもの。無いことばは日本語のまま出る。 */
 var EN_DICT={
+'未来WAは、園と保護者の方をつなぐ連絡のサービスです。':'Mirai WA is a communication service that connects schools and parents.','提携園にご通園のご家庭には、園からのおたより・お知らせ、園との個別のメッセージ、出欠・連絡、連絡帳、成長の記録、園のカレンダー、保育料のご請求、写真、Miralink File（園からの書類・資料）が、提携園から共有されます。出欠・連絡と連絡帳は、この画面から園へお送りいただけます。':'Families whose child attends a partner school receive newsletters and notices, personal messages with the school, attendance notices, the contact book, growth records, the school calendar, tuition bills, photos, and Miralink File (documents from the school). Attendance notices and the contact book can be sent to the school from this screen.','あわせて「特集」で、子育て・保育に関わる事業者の取り組みをご紹介します。':'In “Features”, we also introduce work by companies involved in parenting and childcare.','お預かりした情報は、お子さまが通う':'The information we hold is handled by your child’s ','と、未来WAを運営する当社が扱います。写真や保育料をカードでお支払いいただくときは、決済のために':' and by us, the operator of Mirai WA. When you pay for photos or tuition by card, we pass the necessary information to a ','決済代行会社':'payment processor','へ必要な情報をお渡しします。':' to process the payment.','どのお知らせや画面がよく見られているかを数えて、改善に使います。':'We count which notices and screens are viewed most and use this to improve the service.','言葉の切り替えなど、この端末だけで使う設定は、お使いの':'Settings used only on this device, such as the language, are stored ','出欠・連絡、連絡帳、園とのメッセージ、写真のご購入':'attendance notices, the contact book, messages with the school, and photo purchases',
+
+/* 2026-12-01 作り替えで足した文言 */
+'どのお知らせや画面がよく見られているかを集計し、':'We count which notices and screens are viewed most, ','ホーム':'Home','連絡':'Contact','特集':'Features','新しいお知らせ':'Latest news','すべて見る ›':'See all ›','園とのメッセージ':'Messages with the school','未読のメッセージはありません':'No unread messages','の未読のメッセージがあります':' unread messages','欠席・遅刻・お迎え時刻のご連絡も「連絡」からできます':'You can also report absences, late arrivals and pick-up times under “Contact”.','連絡をひらく':'Open Contact','いまお届けしている特集はありません':'No features right now','園とご家庭をつなぐ':'Connecting schools and families','‹ お知らせにもどる':'‹ Back to News','はじめての方は、園からお渡しする':'New here? Scan the ','登録用の QR コード':'registration QR code','をスマホのカメラで読み取ると登録できます。':' from your school with your phone camera to sign up.','スマホのカメラで読み取ると登録できます。':' from your school with your phone camera to sign up.','保育料のご請求の確認とカード払い':'See tuition bills and pay by card','園の行事の写真を見て、買える':'View and buy photos from school events','をスマホのカメラで読み取ると、お子さまと結びついた形で登録できます。':' with your phone camera to sign up, linked to your child.','園から招待メールが届いた方は、メールのボタンからも登録できます。':'If you received an invitation email, you can also sign up from its button.','所属スクール':'Your school','きょうの登園・降園と、新しいお知らせ・メッセージ・きょうの様子をまとめて見るところです。':'Today’s check-in/out, the latest news, messages and today’s notes in one place.','園とのメッセージ、欠席・遅刻・お迎え時刻のご連絡、連絡帳を書くところです。':'Messages with the school, absence/late/pick-up notices, and the contact book.','園からのおたより・お知らせ、園のカレンダー、園から届いた書類（Miralink File）を見るところです。':'Newsletters and notices, the school calendar, and documents from the school (Miralink File).','子育て・保育に関わる事業者の取り組みを紹介するところです。':'Stories from companies working in parenting and childcare.','欠席のご連絡は、園の出席簿に自動で入ります。':'Absence notices are entered into the school’s attendance record automatically.','添付の PDF・写真は、押すと開きます。':'Tap an attached PDF or photo to open it.','園から届いた書類（Miralink File）は「お知らせ」タブにあります。':'Documents from the school (Miralink File) are in the News tab.','写真は、園の行事の写真を見て、買うことができます。':'In Photos you can view and buy pictures from school events.','上から順に、お子さまの情報・保育料のご請求・写真・身体記録・所属スクールが並びます。':'From the top: your child’s details, tuition bills, photos, growth records and your school.','新しい順に並びます。':'Newest first.','リンクを押すと、事業者のページが別の画面で開きます。':'Links open the company’s page in a new window.',
+
+'子育てに役立つ取り組みを、提携している事業者からお届けします。':'Helpful programs from our partner providers.','園とつながると、特集が見られます。':'Connect to your school to see features.','特集を読み込めませんでした。時間をおいて開き直してください。':'Could not load features. Please try again later.','いまお届けしている特集はありません。':'There are no features right now.','続きを読む':'Read more','くわしく見る ↗':'Learn more ↗',
 'お答えいただきました。ありがとうございました。':'Thank you for your answers.','気になることがあれば、いつでも園にご相談ください。':'If anything concerns you, please contact the school at any time.','送る':'Send','ない':'No','ある':'Yes','わからない':'Not sure','1つ以上お答えください。':'Please answer at least one question.',
 '🤝 こまったときの相談窓口':'🤝 Where to get help','お子さまのことで、こまったこと・心配なことがあれば、ひとりで抱えずにご相談ください。':'If anything about your child worries you, please don\'t keep it to yourself — reach out.','園の相談員':'School contact person',
 /* ★札の右に件数が付くと、辞書が引けずに日本語のまま残っていた。
@@ -3783,6 +3889,28 @@ var EN_DICT={
 '記録に残らないようにしたい場合は、マイページからいつでも止められます。':'If you would rather not be recorded, you can stop it at any time from My Page.',
 /* 欠席・送迎時間変更を送ったときの、下から出るお知らせ */
 '園に送信しました':'Sent to the school',
+/* QR コードでスクール登録（2026-12-01） */
+'このご家庭は、もう未来WA に登録しています。登録したメールアドレスとパスワードでログインしてください。':'Your family is already registered with Mirai WA. Please log in with the email and password you registered.',
+'未来WA（ミライワ）':'Mirai WA','スクールを登録する':'Register your school','お子さま':'Child',
+'園の名前とお子さまの名前を確かめて、ログインに使うメールアドレスとパスワードを決めてください。':'Check the school and your child\'s name, then choose the email and password you will use to log in.',
+'メールアドレス（ログインID）':'Email (login ID)','パスワード（8文字以上）':'Password (8+ characters)',
+'ちがう園・お子さまのとき（やめる）':'Wrong school or child (cancel)',
+'次からは、このメールアドレスと、いま決めたパスワードでログインします。ごきょうだいは1つのアカウントで見られます。':'From now on, log in with this email and the password you just chose. Siblings can be viewed with one account.',
+'メールアドレスを正しく入れてください':'Please enter a valid email address',
+'この QR コードは、未来WA の登録用ではありません。':'This QR code is not a Mirai WA registration code.',
+'この画面では登録できません。https://mirai-wa.com で開いてください。':'You cannot register here. Please open https://mirai-wa.com.',
+'園の登録用 QR を読み取る':'Scan your school\'s registration QR','登録用 QR を読み取る':'Scan registration QR',
+'QR コードを枠の中に写してください。':'Hold the QR code inside the frame.',
+'読み取れないときは、QR の下の URL を貼り付け':'If it won\'t scan, paste the URL printed under the QR',
+'この URL で登録する':'Register with this URL',
+'この端末ではカメラが使えません。URL を貼り付けてください。':'This device cannot use the camera. Please paste the URL.',
+'読み取りの部品を読み込めませんでした。URL を貼り付けてください。':'Could not load the scanner. Please paste the URL.',
+'カメラを使えませんでした。URL を貼り付けてください。':'Could not use the camera. Please paste the URL.',
+'この QR コードは使えません。園に新しい QR をもらってください。':'This QR code cannot be used. Please ask your school for a new one.',
+'この QR コードは、もう登録に使われています。メールアドレスとパスワードでログインしてください。':'This QR code has already been used. Please log in with your email and password.',
+'この QR コードの期限（30日）が切れました。園に新しい QR をもらってください。':'This QR code has expired (30 days). Please ask your school for a new one.',
+'このメールアドレスは、この園の別のアカウントで使われています。別のメールアドレスにするか、園にお問い合わせください。':'This email is already used by another account at this school. Use a different email or contact your school.',
+'園から登録用の QR コードを受け取った方は、スマホのカメラで読むか、下のボタンから読み取ってください。':'If you received a registration QR code from your school, scan it with your phone camera or use the button below.',
 /* 出欠・ご相談の入力欄の案内文。欄の中の薄い文字も英語にする */
 '例：発熱のためお休みします（37.8度）':'e.g. Staying home with a fever (37.8°C)',
 '園へのご連絡・ご相談を入力してください':'Write a message or question for the school',
@@ -5058,7 +5186,7 @@ var EN_DICT={
 '当サイトはAmazonアソシエイト・プログラムに参加しており、適格販売により収入を得ることがあります。':'This site participates in the Amazon Associates Program and may earn from qualifying purchases.',
 'ただし園はいま、LINEでのお知らせを送っていません。園が送りはじめると、このまま届くようになります。':'However, the school isn’t sending LINE notifications yet. Once it starts, you’ll receive them automatically.',
 'この商品は園が取り扱っています。お問い合わせは園、または vista.remi2026@gmail.com へお願いします。':'This product is sold by the school. For questions, contact the school or vista.remi2026@gmail.com.',
-'送信すると、園のホームにすぐ届きます。登園シートには園の先生が書き写します。前日までのご連絡にご協力ください。':'Your message goes straight to the school’s home screen. Teachers copy it to the attendance sheet. Please let us know by the day before when possible.',
+'送信すると、園のホームにすぐ届き、園の出席簿に自動で入ります。前日までのご連絡にご協力ください。':'Your message goes straight to the school’s home screen and is added to the attendance record automatically. Please let us know by the day before when possible.',
 '国産の木で、子どもの手の大きさに合わせた道具をつくっています。工作キットは園での使用実績があるものだけを出しています。':'We make tools from Japanese wood, sized for children’s hands. We only offer craft kits proven in schools.',
 'クレジットカード（決済代行会社 Stripe のお支払いページでお手続きいただきます。カード番号は当社には届きません）':'Credit card (payment is made on Stripe’s payment page; your card number never reaches us)',
 '内訳・お振込先は、園からの「おたより」または「メッセージ」でご案内します。ご不明な点は「メッセージ」からお問い合わせください。':'Details and bank transfer info will be sent via “Newsletters” or “Messages” from the school. For questions, contact us through “Messages”.',
@@ -5558,7 +5686,8 @@ function schoolInfoHTML(){
   /* 入っていない欄は出さない。ある園の住所・電話を初期値にすると、別の園の保護者へ間違って伝わる。 */
   var rows=[['所在地',s.address||''],['電話',s.tel||''],['メール',s.sender||'']]
            .filter(function(x){return x[1];});
-  var links=[['ホームページ',s.hp||''],['Instagram',sns.instagram||''],['LINE',sns.line||''],['YouTube',sns.youtube||'']]
+  /* SNS のリンクは外した（2026-12-01）。園のホームページだけ残す */
+  var links=[['ホームページ',s.hp||'']]
             .filter(function(x){return x[1];});
   return '<h2 class="sec sec-b">🏫 所属スクール</h2>'
     +'<div class="card petal-b"><div style="font-weight:700;font-size:14.5px;">'+esc(waSchoolName())+'</div>'
@@ -5566,7 +5695,7 @@ function schoolInfoHTML(){
     +(links.length?'<div class="silinks">'+links.map(function(l){
         return '<a class="chip" href="'+esc(l[1])+'" target="_blank" rel="noopener noreferrer">'+esc(l[0])+' ↗</a>';}).join('')+'</div>':'')
     +'<div class="silinks" style="margin-top:12px;">'
-      +'<button class="chip" data-goto="school">出欠・メッセージ</button>'
+      +'<button class="chip" data-goto="renraku">出欠・メッセージ</button>'
       +(s.tel?'<a class="chip" href="tel:'+esc(String(s.tel).replace(/[^0-9+]/g,''))+'">電話をかける</a>':'')
     +'</div></div>';
 }
@@ -5721,7 +5850,7 @@ function mfListRedraw(c){
   try{langApply(sc);}catch(e){}
 }
 function mfBackBtnHTML(to){
-  return to==='me'?'<button class="pback" id="gMe">‹ マイページにもどる</button>'
+  return to==='me'?'<button class="pback" id="gMe">‹ お知らせにもどる</button>'
     :'<button class="pback" id="gBack">‹ Miralink File にもどる</button>';
 }
 function guideHTML(c){
@@ -6003,7 +6132,7 @@ function wireGuide(c){
   /* 当てはまる資料が無いときは、園へのメッセージ（スクールの個人メッセージ）へ移る */
   var dm=document.getElementById('mfsiDm');
   if(dm)dm.onclick=function(){
-    waGuideView=false;waGuideOpen=null;tab='school';render();
+    waGuideView=false;waGuideOpen=null;tab='renraku';render();
     setTimeout(function(){var t=document.getElementById('pdmText');
       if(t){try{t.scrollIntoView({block:'center'});t.focus();}catch(e){}}},250);
   };
@@ -6224,56 +6353,17 @@ function meHTML(c){
         +' とつながっています 🌸</div></div>'
       /* 保育料のご請求は、配属スクールより上に置く */
       +billHTML(c)
+      +photoHTML(c)
+      +(healthOk()?growthHTML(c):healthLockHTML())
       +schoolInfoHTML()
-      +(healthOk()?growthHTML(c):healthLockHTML());
+      +qrScanBtnHTML(); /* QR でスクール登録（2026-12-01） */
   }else{
     h2+='<div class="card petal-c"><div style="font-weight:700;font-size:15px;">園とつながっていません</div>'
       +'<div class="muted" style="margin-top:5px;">園から受け取ったアカウントでログインすると、園からの連絡や先生が選んだ教材が使えます。</div>'
-      +'<button class="btn sec" id="goLink" style="margin-top:11px;">園とつながる</button></div>';
+      +'<button class="btn sec" id="goLink" style="margin-top:11px;">園とつながる</button>'+qrScanBtnHTML()+'</div>';
   }
-  h2+='<h2 class="sec sec-p">🧾 購入履歴・配送状況</h2>'
-    /* お試し・テスト決済の札と、お支払いページへ移ったまま戻っていないぶん（台帳にだけある） */
-    +payNoteHTML()+payPendingHTML()+payLedgerHTML()
-    +(os.length?os.map(function(o){
-      var st=orderState(o),lb=ORDER_STATES[st]||ORDER_STATES.paid;
-      /* カードで払った注文には支払い番号（pay）が付いている。台帳に領収書のページがあれば出す。 */
-      var pay=WPAY.of(o.pay),rcpt=(pay&&pay.receiptUrl&&/^https:\/\//.test(String(pay.receiptUrl)))?String(pay.receiptUrl):'';
-      /* ダウンロード品はボタンが下に付くので、外側を縦の箱にして、
-         もとの横並びはその中に入れる（表示は今までと変わらない）。 */
-      return '<div class="card">'
-      +'<div style="display:flex;gap:11px;align-items:center;">'
-      +'<div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:13.5px;">'+esc(o.name)+'</div>'
-      +'<div class="muted">'+esc(o.at)
-        /* 予定は予定として書く。園が受け取りを押したら、その日を出す。返金されたものには予定を書かない。 */
-        +(st==='received'&&waRecvOf(o)?' ・ '+esc(fmtDate?fmtDate(waRecvOf(o).at):waRecvOf(o).at)+' に園で受け取りました'
-          :(st==='shipping'&&o.eta?' ・ '+esc(fmtDate?fmtDate(o.eta):o.eta)+' ごろ園に届く予定です':''))
-        /* 借りたものは、いつまでにお返しするかをここに出す */
-        +(o.rental&&o.due&&st!=='refunded'?' ・ '+esc(fmtDate?fmtDate(o.due):o.due)+' までにお返しください':'')
-        /* ダウンロードでお渡しするものは、いまの様子をそのまま書く */
-        +(o.dl&&st!=='refunded'?' ・ '+waDlNote(o,st):'')
-        /* サーバがテスト決済の控えに付ける印。本物の購入と見分けられるようにする */
-        +(o.mode==='テスト'?' ・ テスト決済（実際の請求はありません）':'')
-        +(rcpt?' ・ <a href="'+esc(rcpt)+'" target="_blank" rel="noopener">領収書</a>':'')+'</div></div>'
-      +'<div style="text-align:right;flex-shrink:0;">'
-        +'<div class="chip" style="background:'+lb[1]+';color:#fff;border:none;padding:3px 10px;font-size:10.5px;">'+esc(lb[0])+'</div>'
-        +'<div style="font-weight:800;font-size:13.5px;margin-top:5px;">'+yen(o.amount)+'</div></div></div>'
-      /* 押せるのは、サーバが「いまお渡しできます」と答えたときだけ。
-         押せないボタンを灰色で並べても、保護者には理由が分からない。 */
-      +(st==='dlready'
-        ?'<button class="btn" data-dl="'+esc(o.pid)+'" style="margin-top:11px;width:100%;font-size:13px;">ダウンロードする</button>'
-        :'')
-      +'</div>';}).join('')
-     :bloomEmpty('まだ購入はありません'));
-  h2+='<h2 class="sec sec-c">🎫 イベントの申込履歴</h2>'
-    +(joins.length?joins.map(function(j){
-      var past=String(j.date)<todayISO();
-      return '<div class="card" style="display:flex;gap:11px;align-items:center;">'
-      +'<div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:13.5px;">'+esc(j.title)+'</div>'
-      +'<div class="muted">'+esc(fmtDate?fmtDate(j.date):j.date)+' ・ '+esc(j.place)+'</div></div>'
-      +'<div class="chip" style="padding:3px 10px;font-size:10.5px;'
-        +(past?'':'background:var(--c);color:#fff;border:none;')+'">'+(past?'終了':'申込ずみ')+'</div></div>';}).join('')
-     :bloomEmpty('まだお申し込みはありません'));
-  h2+=ptCardHTML();
+  /* 購入履歴・イベントの申込履歴・ポイントは、ストア・つながる を外したので出さない（2026-12-01。データは残してある） */
+
   /* こども性暴力防止のアンケート（2026-11-13）。園が配った期間だけ出す。答えたら「お答えいただきました」だけにする */
   (function(){
     var sv=stGet('dbsSurvey',null),t=todayISO();
@@ -6304,6 +6394,16 @@ function meHTML(c){
           +(x.note?'<div class="muted" data-nolang>'+esc(x.note)+'</div>':'')+'</div>';}).join('')
       +'</div>';
   })();
+  /* Miralink File の入口は「お知らせ」タブへ移した（mfEntryHTML）。LINE 連携は使わない（2026-10-25 のご判断）ので出さない */
+
+  h2+=consentCardHTML();
+  h2+=healthCardHTML();
+  h2+=waTrackCardHTML();
+  h2+=waSyncCardHTML();
+  return h2;
+}
+function mfEntryHTML(c){
+  var h2='';
   if(c){
     /* Miralink File の入口（旧スクールガイド。2026-11-26 Remi さん依頼書・安田さんのご判断） */
     var gd=mfDocs(),nf=gd.filter(function(g){return g.kind==='form';}).length;
@@ -6319,11 +6419,6 @@ function meHTML(c){
         :'<div class="muted" style="margin-top:6px;line-height:1.75;">園から資料が届くと、ここに出ます</div>')
       +'<button class="btn sec" style="margin-top:12px;">Miralink File をひらく</button></div>';
   }
-  h2+=waLineCardHTML();
-  h2+=consentCardHTML();
-  h2+=healthCardHTML();
-  h2+=waTrackCardHTML();
-  h2+=waSyncCardHTML();
   return h2;
 }
 /* いつ・どの版にご同意いただいたかを、いつでも見返せるようにする。 */
@@ -6879,23 +6974,89 @@ function wireEvJoin(c){
    タブ＝花びら。中心（ホーム）に子どもがいて、5つの支えが囲む、という形をなぞる。 */
 /* 5つのタブ＝ロゴの5枚の花びら。園とつながると「スクール」が咲く。
    つながっていない家庭でも、あそぶ・まなぶ・ストア・マイページは使える。 */
+/* 2026-12-01 作り替え（安田さん「Miralink とのつながりで必要な機能だけ残す」・Remi さんのシステム修正依頼書）。
+   ストア・あそぶ・まなぶ・つながる（イベント/コミュニティ）・ポイントは画面から外した。保存してあるデータは消していない。
+   タブは ホーム／連絡／お知らせ／特集／マイページ の5つ。花のロゴの5枚の花びらはそのまま、色を HP の青紫にそろえた。 */
 var PETALS=[
-  {t:'school',c:'var(--b)', a:-90,  e:'🏫', l:'スクール'},
-  {t:'play',  c:'var(--o)', a:-18,  e:'🎨', l:'あそぶ'},
-  {t:'learn', c:'var(--g)', a:54,   e:'🌱', l:'まなぶ'},
-  {t:'store', c:'var(--p)', a:126,  e:'🛍️', l:'ストア'},
-  {t:'connect',c:'var(--c)',a:198,  e:'🤝', l:'つながる'}
+  {t:'home',    c:'#5128C8', a:-90,  e:waIco('home'),  l:'ホーム'},
+  {t:'renraku', c:'#7B5CDB', a:-18,  e:waIco('chat'),  l:'連絡'},
+  {t:'news',    c:'#9C86E6', a:54,   e:waIco('bell'),  l:'お知らせ'},
+  {t:'feature', c:'#BBAAF0', a:126,  e:waIco('star'),  l:'特集'},
+  {t:'me',      c:'#3B1C99', a:198,  e:waIco('user'),  l:'マイページ'}
 ];
+/* 線の絵（アイコン）。見出しとタブで使う。色は文字の色（currentColor）に従う */
+function waIco(k,sz){
+  var P={
+    home:'<path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>',
+    chat:'<path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+    bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+    star:'<path d="M12 3.8l2.5 5.2 5.6.7-4.1 3.9 1 5.6L12 16.5l-5 2.7 1-5.6-4.1-3.9 5.6-.7z"/>',
+    user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c.8-4 3.9-6 7.5-6s6.7 2 7.5 6"/>',
+    walk:'<circle cx="12" cy="5" r="2"/><path d="M12 8v6l-3 6M12 14l3 6M8.5 11l3.5-3 3.5 3"/>',
+    book:'<path d="M4 5.5c3-1.3 5.7-1 8 .8v13c-2.3-1.8-5-2.1-8-.8z"/><path d="M20 5.5c-3-1.3-5.7-1-8 .8v13c2.3-1.8 5-2.1 8-.8z"/>',
+    cal:'<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+    note:'<path d="M6 3.5h9l3 3V20.5H6z"/><path d="M9 10h6M9 13.5h6M9 17h4"/>',
+    cam:'<path d="M4 8.5h3.5l1.5-2.5h6l1.5 2.5H20V19H4z"/><circle cx="12" cy="13.3" r="3.3"/>',
+    yen:'<path d="M7 4.5l5 7 5-7M12 11.5V20M8 12.5h8M8 16h8"/>',
+    ruler:'<path d="M5 19 19 5"/><path d="M8.5 15.5l1.5 1.5M11 13l2 2M13.5 10.5l1.5 1.5M16 8l2 2"/>',
+    folder:'<path d="M3.5 6.5h6l2 2h9v11h-17z"/>',
+    school:'<path d="M3.5 10 12 5l8.5 5"/><path d="M5.5 11v8.5h13V11"/><path d="M10 19.5v-4.5h4v4.5"/>',
+    help:'<circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.4 2.2c-.8.4-1.1.9-1.1 1.7M12 16.8v.1"/>',
+    shield:'<path d="M12 3.5 19 6v5.5c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6z"/>',
+    gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.5M12 18v2.5M3.5 12H6M18 12h2.5M6 6l1.8 1.8M16.2 16.2 18 18M6 18l1.8-1.8M16.2 7.8 18 6"/>',
+    heart:'<path d="M12 19.5s-7.5-4.3-7.5-9.7A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 9.7-7.5 9.7z"/>',
+    link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    clip:'<path d="M8 4.5h8v3H8z"/><path d="M6 6h-.5v14.5h13V6H18"/><path d="M9 12.5l2 2 4-4"/>'
+  };
+  var z=sz||20;
+  return '<svg class="wico" viewBox="0 0 24 24" width="'+z+'" height="'+z+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[k]||P.note)+'</svg>';
+}
+/* 見出しの頭の絵文字を、内容に合った線の絵に置き換える（各画面の関数はそのままで、描いたあとに差し替える） */
+var WA_SEC_ICO=[
+  [/登園|降園|QR/,'walk'],[/連絡帳|様子/,'book'],[/出欠|欠席|お休み/,'clip'],[/カレンダー|予定/,'cal'],
+  [/メッセージ|チャット|先生/,'chat'],[/写真/,'cam'],[/おたより|お知らせ|配信/,'bell'],[/請求|保育料|お支払/,'yen'],
+  [/身体|身長|体重|成長/,'ruler'],[/File|書類|資料/,'folder'],[/スクール|園の|園とつながる|所属/,'school'],
+  [/相談|アンケート/,'heart'],[/同意|規約|プライバシー|健康に関する/,'shield'],[/設定|同期|記録の/,'gear'],
+  [/特集/,'star'],[/マイページ/,'user']
+];
+/* 見出しの頭の絵文字（と続く空白）だけを外す。字の中身には触らない。英語に差し替えたあとに呼ぶ */
+function waSecEmojiOff(root){
+  try{
+    Array.prototype.forEach.call((root||document).querySelectorAll('h2.sec'),function(h){
+      var sp=h.querySelector('.secico'),t=sp?sp.nextSibling:h.firstChild;
+      if(t&&t.nodeType===3)t.nodeValue=t.nodeValue.replace(/^[\s\u3000]*(?:[\u2190-\u2BFF\u2600-\u27BF\uFE0F\u200D]|[\uD83C-\uDBFF][\uDC00-\uDFFF])+[\s\u3000]*/,'');
+    });
+  }catch(e){}
+}
+function waSecIcons(root){
+  try{
+    var hs=(root||document).querySelectorAll('h2.sec');
+    Array.prototype.forEach.call(hs,function(h){
+      if(h.getAttribute('data-ico'))return;
+      h.setAttribute('data-ico','1');
+      var txt=h.textContent||'',k='note';
+      for(var i=0;i<WA_SEC_ICO.length;i++){if(WA_SEC_ICO[i][0].test(txt)){k=WA_SEC_ICO[i][1];break;}}
+      var sp=document.createElement('span');sp.className='secico';sp.innerHTML=waIco(k,18);
+      h.insertBefore(sp,h.firstChild);
+    });
+  }catch(e){}
+}
+/* 前の作りのタブ名（school・play・learn・store・connect）で呼ばれたときの行き先 */
+function waTabFix(t){
+  if(t==='school'||t==='play'||t==='learn'||t==='store'||t==='connect'||!t)return 'home';
+  return t;
+}
 /* 園とつながっているか。つながっていなければ「スクール」の花びらは休眠する */
 function waLinked(){return !!sessionChild();}
-function waEnterGuest(){sessionStorage.setItem('cocoas_wa_guest','1');tab='store';render();}
+/* 園とつながっていない「見るだけ」の入り口は、ストア・あそぶ・まなぶを外したのでなくした（2026-12-01） */
+function waEnterGuest(){}
 /* いまどの花びらにいるかを示す花。押すとホームへ戻る */
-function bloomSVG(active,size){
+function bloomSVG(active,size,full){
   var s=size||52;
   var linked=waLinked();
   var petals=PETALS.map(function(p){
     /* 園とつながっていないと、スクールの花びらは咲かない（輪郭だけ残る） */
-    if(p.t==='school'&&!linked){
+    if(p.t==='home'&&!linked&&!full){
       return '<ellipse class="pt dormant" cx="0" cy="-13" rx="7.6" ry="10.4" fill="none"'
         +' stroke="'+p.c+'" stroke-width="1.3" stroke-dasharray="3 2.4" transform="rotate('+p.a+')"/>';
     }
@@ -6944,24 +7105,23 @@ function portalHTML(c){
            （押すものではなく、横に送れることを目で知らせるだけのため） */
         +'<div class="sibmore" aria-hidden="true">›</div>';
     })()
-    +'<img src="'+WA_LOGO+'" alt="未来WA" class="walogo">'
+    +'<span class="wamark" aria-label="未来WA">未来<b>WA</b></span>'
     +langToggleHTML()
     +'<button class="out" id="logout">'+(linked?'ログアウト':'ログイン')+'</button>'
     +'</div>'
     /* PC では左に花びらのナビを出し、スマホでは下のタブバーになる */
     +'<div class="shell">'
       +'<nav class="sidenav">'+PETALS.map(function(p){
-        var dis=(p.t==='school'&&!linked);
+        var dis=(p.t!=='me'&&!linked);
         return '<button data-tab="'+esc(p.t)+'" class="sn t-'+p.t+(tab===p.t?' on':'')+(dis?' dis':'')+'">'
-          +'<span class="e">'+p.e+'</span><span class="l">'+esc(dis?'園とつながる':p.l)+'</span></button>';}).join('')
+          +'<span class="e">'+p.e+'</span><span class="l">'+esc(p.l)+'</span></button>';}).join('')
       +'</nav>'
       +'<div class="scroll" id="scroll"></div>'
     +'</div>'
     +'<div class="tabbar">'+PETALS.map(function(p){
-      var dis=(p.t==='school'&&!linked);
-      var lb=dis?'つながる':p.l;
+      var lb=p.l;
       /* 先生からのメッセージが届いていることが、タブで分かるようにする */
-      if(p.t==='school'&&linked){
+      if(p.t==='renraku'&&linked){
         var u=0;try{u=dmUnreadParent(c.id)||0;}catch(e){}
         if(u)lb=p.l+'<span class="tbadge">'+u+'</span>';
       }
@@ -7013,7 +7173,7 @@ function wirePortal(c){
   var mb=document.getElementById('meBtn');
   if(mb)mb.onclick=function(){tab='me';render();};
   var bb=document.getElementById('bloomBtn');
-  if(bb)bb.onclick=function(){tab=c?'school':'store';render();};
+  if(bb)bb.onclick=function(){tab=c?'home':'me';render();};
   document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){
     if(b.getAttribute('data-tab')!=='store')waProdOpen=null;
     if(b.getAttribute('data-tab')!=='connect'){waEventOpen=null;waPersonOpen=null;}
@@ -7040,27 +7200,23 @@ function wirePortal(c){
     wireCommon(c);wireGuide(c);
     return;
   }
-  if(tab==='school'){
-    if(!linked){sc.innerHTML=linkHTML();wireLink();return;}
-    /* 写真を開いているあいだは、その画面だけにする（縦に長くなりすぎるため） */
-    if(WPH.open){ sc.innerHTML=photoPageHTML(); wireCommon(c); wirePhoto(c); return; }
-    /* homeHTML と newsHTML はどちらも「おたより・キャンペーン・SNS」を描画するため、
-       並べると同じものが2度出る。スクールタブは newsHTML（全件）に一本化する。 */
-    /* 依頼どおりの並び：出欠・連絡（履歴を内包）→ 園からの個人メッセージ → おたより・SNS */
-    /* 登園・降園は毎日2回押すものなので、いちばん上に置く（2026-09-14 のご判断） */
-    /* 連絡帳（おうちでの様子）は、登園の前に書くものなので登園・降園のすぐ下（2026-09-26） */
-    sc.innerHTML=checkinHTML(c)+renrakuHTML(c)+attHTML(c)+pcalCardHTML()+dayNotesHTML(c)+dmHTML(c)+photoHTML(c)+newsHTML(c);
+  /* 写真を開いているあいだは、その画面だけにする（縦に長くなりすぎるため）。写真はマイページから入る */
+  if(linked&&WPH.open){ sc.innerHTML=photoPageHTML(); wireCommon(c); wirePhoto(c); return; }
+  /* 園とつながっていないときは、マイページ以外は「園とつながる」の案内だけにする */
+  if(!linked&&tab!=='me'){sc.innerHTML=linkHTML();wireLink();wireCommon(c);return;}
+  if(tab==='home'){
+    sc.innerHTML=checkinHTML(c)+waHomeNewsHTML(c)+waHomeDmHTML(c)+dayNotesHTML(c);
   }
-  else if(tab==='play') sc.innerHTML=waPostOpen?feedPageHTML(waPostOpen,'play')
-    :'<div id="feedZone">'+feedHTML('play')+'</div>';
-  /* 身体記録は依頼どおりマイページへ移したので、まなぶタブには出さない */
-  else if(tab==='learn') sc.innerHTML=waPostOpen?feedPageHTML(waPostOpen,'learn')
-    :'<div id="feedZone">'+feedHTML('learn')+'</div>';
-  else if(tab==='store'){
-    var op=waProdOpen?waProducts().filter(function(x){return String(x.id)===String(waProdOpen);})[0]:null;
-    sc.innerHTML=op?productPageHTML(op,c):storeHTML(c);
+  else if(tab==='renraku'){
+    /* 依頼書のとおり：園との個別チャット → 出欠連絡 → 連絡帳 */
+    sc.innerHTML=dmHTML(c)+attHTML(c)+renrakuHTML(c);
   }
-  else if(tab==='connect') sc.innerHTML=waEventOpen?eventPageHTML(waEventOpen,c):connectHTML(c);
+  else if(tab==='news'){
+    sc.innerHTML=newsHTML(c)+pcalCardHTML()+mfEntryHTML(c);
+  }
+  else if(tab==='feature'){
+    sc.innerHTML=(typeof featureHTML==='function')?featureHTML(c):waFeatureEmptyHTML();
+  }
   if(waHealthView)sc.innerHTML=healthPageHTML();
   else if(tab==='me') sc.innerHTML=meHTML(c);
   /* どの画面を開いたかを1件残す（詳細ページを開いているときは数えない） */
@@ -7070,12 +7226,48 @@ function wirePortal(c){
   /* 健康に関する情報の同意画面を出しているあいだは、
      もとの画面のボタンは無くなっているので、その配線はしない */
   if(waHealthView) return;
-  if(tab==='school'){wireCheckin(c);wireRenraku(c);wireAtt(c);wirePcalP();wireDM(c);wirePhoto(c);}
-  if(tab==='play') waPostOpen?wirePostActs('play'):wireFeed('play');
-  if(tab==='learn') waPostOpen?wirePostActs('learn'):wireFeed('learn');
-  if(tab==='store') wireStore(c);
-  if(tab==='connect') wireConnect(c);
-  if(tab==='me') wireMe(c);
+  /* 画面ごとに、その画面にある部品だけをつなぐ */
+  function w(f){try{f();}catch(e){try{console.warn('wire',e);}catch(x){}}}
+  if(tab==='home'){w(function(){wireCheckin(c);});w(function(){wireRenraku(c);});w(waHomeWire);}
+  if(tab==='renraku'){w(function(){wireDM(c);});w(function(){wireAtt(c);});w(function(){wireRenraku(c);});}
+  if(tab==='news'){w(wirePcalP);w(function(){wireMe(c);});}
+  if(tab==='feature'&&typeof wireFeature==='function')w(function(){wireFeature(c);});
+  if(tab==='me'){w(function(){wireMe(c);});w(function(){wirePhoto(c);});}
+}
+
+/* ---- ホームのまとめ（2026-12-01）---- */
+/* 新しいお知らせを3件まで。全部は「お知らせ」タブで */
+function waHomeNewsHTML(c){
+  var posts=allPosts(),seen=seenPosts();
+  var top=posts.slice(0,3);
+  var nNew=posts.filter(function(p){return seen.indexOf(p.id)<0;}).length;
+  return '<div class="card"><h2 class="sec sec-p">新しいお知らせ'
+      +(nNew?'<span class="hbadge">'+nNew+'</span>':'')
+      +'<button class="sec-more" data-tab2="news">すべて見る ›</button></h2>'
+    +(top.length?top.map(function(p){
+        var isNew=seen.indexOf(p.id)<0;
+        return '<button class="hrow" data-tab2="news"><span class="hrow-t">'+esc(p.title)+(isNew?'<span class="new">NEW</span>':'')+'</span>'
+          +'<span class="hrow-d">'+fmtDate(p.date)+'</span></button>';}).join('')
+      :'<div class="muted">まだおたよりはありません</div>')
+    +'</div>';
+}
+/* 園からのメッセージ（まだ読んでいないもの） */
+function waHomeDmHTML(c){
+  var u=0;try{u=dmUnreadParent(c.id)||0;}catch(e){}
+  return '<div class="card hdm"><h2 class="sec sec-b">園とのメッセージ</h2>'
+    +'<div class="hdm-row"><div>'+(u?'<b>'+u+'件</b>の未読のメッセージがあります':'未読のメッセージはありません')
+      +'<div class="muted" style="font-size:12px;margin-top:2px;">欠席・遅刻・お迎え時刻のご連絡も「連絡」からできます</div></div>'
+    +'<button class="btn sec hdm-go" data-tab2="renraku">連絡をひらく</button></div></div>';
+}
+function waHomeWire(){}
+/* 特集がまだ無いとき */
+function waFeatureEmptyHTML(){
+  return '<div class="card"><h2 class="sec">特集</h2>'+bloomEmpty('いまお届けしている特集はありません')+'</div>';
+}
+/* ロゴ：花のロゴ（形はそのまま・色は青紫）＋「未来WA」の文字 */
+function waBrandHTML(){
+  return '<div class="wabrand">'+bloomSVG('',64,true)+'<div class="wabrand-t">未来<b>WA</b></div>'
+    +'<div class="wabrand-s">園とご家庭をつなぐ</div></div>';
 }
 
 /* ---- shared bits ---- */
@@ -7429,7 +7621,7 @@ function qrCardOpen(){
       var names=kids.map(function(k){var c=enrolled().filter(function(e){return String(e.id)===String(k.id);})[0];var n=c?childFullNameHon(c):String(k.name||'').replace(/(くん|ちゃん)$/,'');return /(くん|ちゃん)$/.test(n)?n:n+(k.hon||'');});
       bg.querySelector('.qrc').innerHTML=''
         +'<div class="qrc-deco a"></div><div class="qrc-deco b"></div>'
-        +'<div class="qrc-head"><img src="'+WA_LOGO+'" alt="未来WA" class="qrc-logo"><div class="qrc-school">'+esc(waSchoolName())+'</div></div>'
+        +'<div class="qrc-head"><span class="qrc-logo wamark" aria-label="未来WA">未来<b>WA</b></span><div class="qrc-school">'+esc(waSchoolName())+'</div></div>'
         +'<div class="qrc-title">登降園カード</div>'
         +'<div class="qrc-qrbox"><div id="qrcQr"></div></div>'
         +'<div class="qrc-kids">'+names.map(function(n){return '<span data-nolang>'+esc(n)+'</span>';}).join('')+'</div>'
@@ -7678,7 +7870,7 @@ function attHTML(c){
      日本語のときは、これまでどおり全角の空き */
   var sep=(langNow()==='en')?' ':'　';
   return '<div class="card"><h2 class="sec sec-o">📅 出欠・連絡</h2>'
-    +'<div class="info" style="margin-bottom:8px;">送信すると、園のホームにすぐ届きます。登園シートには園の先生が書き写します。前日までのご連絡にご協力ください。</div>'
+    +'<div class="info" style="margin-bottom:8px;">送信すると、園のホームにすぐ届き、園の出席簿に自動で入ります。前日までのご連絡にご協力ください。</div>'
     /* この画面は園の記録に入るまで時間差がない前提だが、見るのは職員が画面を開いたとき。
        急を要するものは電話でないと届かないため、送信欄の手前で必ず目に入るところに置く */
     +'<div class="info-urg" style="margin-bottom:14px;">☎️ 急なご連絡（体調の急変・けが）は、お電話でお願いします。</div>'
@@ -7988,9 +8180,9 @@ function dmSend(c,tx){
 function newsHTML(c){
   var posts=allPosts();var seen=seenPosts();
   setTimeout(function(){markSeen(posts.map(function(p){return p.id;}));},1200);
-  return healthGateHTML()+waTrackNotice()+promoHTML()+'<div class="card"><h2 class="sec sec-p">📢 園からのおたより・お知らせ</h2>'
-    +(posts.length?posts.map(function(p){return postRow(p,seen.indexOf(p.id)<0);}).join(''):bloomEmpty('まだおたよりはありません'))+'</div>'
-    + snsHTML();
+  /* キャンペーンの帯と SNS のリンクは外した（2026-12-01。見本の中身だったため） */
+  return healthGateHTML()+waTrackNotice()+'<div class="card"><h2 class="sec sec-p">📢 園からのおたより・お知らせ</h2>'
+    +(posts.length?posts.map(function(p){return postRow(p,seen.indexOf(p.id)<0);}).join(''):bloomEmpty('まだおたよりはありません'))+'</div>';
 }
 
 /* wire sec-more / tab2 buttons (delegated after render) */
@@ -8060,11 +8252,53 @@ var WA_HELP={
    '「詳細」でくわしい内容と口コミが見られます。','「申込をする」でお申し込みできます。'],
   tips:['申し込んだ控えは、マイページの「イベントの申込履歴」に残ります。']}
 };
+/* 2026-12-01 タブを ホーム／連絡／お知らせ／特集／マイページ にしたので、使い方もタブに合わせる。
+   ストア・あそぶ・まなぶ・つながる の使い方は外した */
+(function(){
+  var H=WA_HELP;
+  H.home={t:'ホーム',
+    kw:'登園 降園 お迎え 着いた 取り消す QR コード きょう 今日 様子 新しい 未読',
+    can:'きょうの登園・降園と、新しいお知らせ・メッセージ・きょうの様子をまとめて見るところです。',
+    steps:['園に着いたら、いちばん上の「きょうの登園・降園」で「登園」を、お迎えのときに「降園」を押します。',
+      '園の入口に端末があるときは「登降園のQRコード」を開いて、端末にかざすだけでも登園・降園になります。',
+      '押しまちがえたときは、10分のあいだなら「取り消す」で戻せます。',
+      '新しいお知らせは3件まで出ます。「すべて見る」で「お知らせ」タブに移ります。',
+      '先生が書いた「きょうの様子」は、ホームのいちばん下に届きます。'],
+    tips:['急なご連絡（体調の急変・けが）は、お電話でお願いします。']};
+  H.renraku={t:'連絡',
+    kw:'欠席 休み 遅刻 早退 送迎 連絡 出欠 メッセージ 返信 既読 連絡帳 やすみ 熱 発熱 病気 先生 担任 相談 チャット',
+    can:'園とのメッセージ、欠席・遅刻・お迎え時刻のご連絡、連絡帳を書くところです。',
+    steps:['いちばん上は園との個別のメッセージです。園からのメッセージは「既読」を押し、「返信する」から返事も書けます。',
+      '「出欠・連絡」で日付を選び、区分を「欠席」か「送迎時間変更」から選びます。',
+      '欠席のときは、病欠か都合欠かも選べます。送迎時間変更では、登園とお迎えの時刻を入れられます。',
+      '伝えたいことを書いて「この内容を送信する」を押します。送ったあとは「連絡の履歴」で確認できます。',
+      '「連絡帳（おうちでの様子）」は、前の夜から朝までの様子を書いて「園へ送る」を押します。'],
+    tips:['欠席のご連絡は、園の出席簿に自動で入ります。','急なご連絡（体調の急変・けが）は、お電話でお願いします。']};
+  H.news={t:'お知らせ',
+    kw:'おたより お知らせ 配信 デイリーレポート 添付 PDF カレンダー 行事 予定 Miralink File ファイル 書類 記入例 提出',
+    can:'園からのおたより・お知らせ、園のカレンダー、園から届いた書類（Miralink File）を見るところです。',
+    steps:['おたよりは新しい順に並びます。まだ読んでいないものには NEW が付きます。',
+      '「園のカレンダー」の予定を押すと、スマホのカレンダーに追加できます。',
+      '「Miralink File をひらく」で、園から届いた書類・資料が見られます。記入して出す書類は、赤字の記入例を見ながら書けます。'],
+    tips:['添付の PDF・写真は、押すと開きます。']};
+  H.feature={t:'特集',
+    kw:'特集 提携 事業者 取り組み 紹介 記事',
+    can:'子育て・保育に関わる事業者の取り組みを紹介するところです。',
+    steps:['新しい順に並びます。','リンクを押すと、事業者のページが別の画面で開きます。'],
+    tips:[]};
+  if(H.me){
+    H.me.steps=['上から順に、お子さまの情報・保育料のご請求・写真・身体記録・所属スクールが並びます。',
+      '写真は、園の行事の写真を見て、買うことができます。',
+      '園から届いた書類（Miralink File）は「お知らせ」タブにあります。'];
+    H.me.kw='請求 保育料 支払 カード 写真 身体 身長 体重 成長 プロフィール 所属 スクール 登録 同意 規約 設定';
+  }
+  ['school','store','play','learn','connect'].forEach(function(k){delete H[k];});
+})();
 var waHelpOpen=false, waHelpStep=null;
 
 function waHelpNow(){
-  if(typeof waGuideView!=='undefined'&&waGuideView)return 'me';
-  return (typeof tab!=='undefined')?tab:'school';
+  if(typeof waGuideView!=='undefined'&&waGuideView)return 'news';
+  return (typeof tab!=='undefined')?tab:'home';
 }
 function waHelpTitle(k){return (WA_HELP[k]&&WA_HELP[k].t)||k;}
 /* 数値表の分類に合わせる。
@@ -8358,7 +8592,7 @@ function waTrackNotice(){
   return '<div class="card" style="border-color:#F0DCBC;background:#FDF6EC;">'
     +'<div style="font-weight:700;font-size:13.5px;">このアプリでの操作を記録しています</div>'
     +'<div class="muted" style="margin-top:6px;line-height:1.8;">'
-    +'どの記事が読まれているか、どの教材が選ばれているかを集計し、'
+    +'どのお知らせや画面がよく見られているかを集計し、'
     +'園と未来WAのサービス改善に使わせていただきます。'
     +'<b>お名前・メールアドレスは記録していません。</b>'
     +'ただし、園が保護者アカウントとつなげて見ることはできる形で保存されます。'
@@ -8814,7 +9048,7 @@ function waFirstHTML(){
   var failed=slow||(wait<0&&!!WSYNC.firstErr);
   return '<div class="login-wrap">'
     +'<div style="text-align:right;margin-bottom:6px;">'+langToggleHTML()+'</div>'
-    +'<div class="brand"><div class="logo"><img src="'+WA_LOGO+'" alt="未来WA 〜保育をもっと自由に〜"></div>'+(waSchoolSet()?'<div class="sub" style="margin-top:8px;">'+esc(waSchoolSet())+'</div>':'')+'</div>'
+    +'<div class="brand"><div class="logo">'+waBrandHTML()+'</div>'+(waSchoolSet()?'<div class="sub" style="margin-top:8px;">'+esc(waSchoolSet())+'</div>':'')+'</div>'
     +(failed
       ? '<div class="card" id="waFirstBox" data-first="failed"'+(slow?' data-slow="1"':'')+' style="text-align:center;">'
         +'<div style="font-size:15px;font-weight:700;margin-bottom:8px;">園の記録を読み込めませんでした</div>'
@@ -9171,7 +9405,7 @@ var WPAY={
     }
     toast(p.mode==='テスト'?'テスト決済が完了しました（実際の請求はありません）':'お支払いが完了しました');
     if(p.kind==='photo'){
-      tab='school';WPH.open=String(p.refId);WPH.photos=null;WPH.ev=null;WPH.pick={};
+      tab='me';WPH.open=String(p.refId);WPH.photos=null;WPH.ev=null;WPH.pick={};
       render();wphLoad();
       return;
     }
@@ -9556,6 +9790,196 @@ var WA_API_OFFICIAL='https://cocoas-api-production.up.railway.app';
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(draw,50);});else setTimeout(draw,50);
 })();
 
+/* ══ QR コードでスクール登録（?join=札・2026-12-01 安田さんのご判断「家庭ごとの QR・読むだけで結びつく」）══
+   園が Miralink で出した、ご家庭ごとの登録用 QR をスマホのカメラで読むと、ここに来る。
+   園の名前とお子さまの名前を確かめ、メールアドレスとパスワードを決めると登録して、そのまま園のホームに入る。
+   ・札は URL からすぐ消し、タブの中にだけ持つ（招待メールと同じ）。30日・1回だけ
+   ・すでにご家庭のアカウントがあるときは作らず、ログインに案内する（ご家庭に1つ）
+   ・マイページの「QR を読み取る」（qrScanBtnHTML）からも同じ画面に来る
+   ★画面の部品は qj- で始まる名前にそろえ、色は --wa-pri（無ければ #5128C8）。ほかの画面の作り替えに巻き込まれないよう、ここだけで完結させる */
+var QJ_TOKEN_RX=/^J\d{1,18}\.[A-Za-z0-9_-]{22}$/;
+function qjStyle(){
+  if(document.getElementById('qjStyle'))return;
+  var st=document.createElement('style');st.id='qjStyle';
+  st.textContent='.qj-ov{position:fixed;inset:0;z-index:99999;background:#F4F3F1;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:28px 16px;}'
+    +'.qj-box{background:#fff;border-radius:20px;max-width:440px;width:100%;padding:26px 22px;box-shadow:0 10px 40px rgba(60,40,120,.12);font-size:15px;line-height:1.8;color:#2F2B36;box-sizing:border-box;}'
+    +'.qj-eb{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--wa-pri,#5128C8);}'
+    +'.qj-h{font-weight:800;font-size:20px;margin:2px 0 10px;}'
+    +'.qj-school{background:#ECE8F7;border-radius:14px;padding:12px 14px;margin-bottom:14px;}'
+    +'.qj-school b{font-size:17px;}'
+    +'.qj-kids{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}'
+    +'.qj-kid{background:#fff;border-radius:99px;padding:2px 12px;font-weight:700;font-size:14px;}'
+    +'.qj-lb{display:block;font-size:13px;color:#6C6880;margin-top:6px;}'
+    +'.qj-in{width:100%;font-size:16px;padding:12px;border:1px solid #DDD6EE;border-radius:12px;margin:4px 0 6px;box-sizing:border-box;}'
+    +'.qj-msg{color:#A32D2D;font-size:13px;min-height:20px;}'
+    +'.qj-go{width:100%;font-size:16px;font-weight:700;color:#fff;background:var(--wa-pri,#5128C8);border:0;border-radius:14px;padding:14px;margin-top:6px;cursor:pointer;}'
+    +'.qj-go:disabled{opacity:.6;}'
+    +'.qj-sub{width:100%;font-size:14px;border:1px solid #DDD6EE;background:#fff;border-radius:14px;padding:11px;margin-top:10px;cursor:pointer;color:#2F2B36;}'
+    +'.qj-note{font-size:12.5px;color:#6C6880;margin-top:14px;}'
+    +'.qj-scan{display:flex;align-items:center;gap:8px;justify-content:center;width:100%;font-size:14.5px;font-weight:700;color:var(--wa-pri,#5128C8);background:#ECE8F7;border:0;border-radius:14px;padding:12px;margin-top:10px;cursor:pointer;}'
+    +'.qj-video{width:100%;border-radius:14px;background:#000;aspect-ratio:1/1;object-fit:cover;}';
+  document.head.appendChild(st);
+}
+/* 登録の画面の中身。info は /parent/join/info の答え */
+function qrJoinHTML(info){
+  var kids=(info.children||[]).map(function(n){return '<span class="qj-kid" data-nolang="1">'+esc(n)+'</span>';}).join('');
+  var head='<div class="qj-eb">未来WA（ミライワ）</div><div class="qj-h">スクールを登録する</div>'
+    +'<div class="qj-school"><div><b data-nolang="1">'+esc(info.tenantName)+'</b></div>'
+    +'<div style="font-size:13px;color:#6C6880;margin-top:4px;">お子さま</div><div class="qj-kids">'+kids+'</div></div>';
+  if(info.registered){
+    return head+'<div>このご家庭は、もう未来WA に登録しています。登録したメールアドレスとパスワードでログインしてください。</div>'
+      +'<button class="qj-go" id="qjLogin">ログインの画面へ</button>';
+  }
+  return head+'<div style="margin-bottom:6px;">園の名前とお子さまの名前を確かめて、ログインに使うメールアドレスとパスワードを決めてください。</div>'
+    +'<label class="qj-lb" for="qjMail">メールアドレス（ログインID）</label><input class="qj-in" id="qjMail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false">'
+    +'<label class="qj-lb" for="qjPw">パスワード（8文字以上）</label><input class="qj-in" id="qjPw" type="password" autocomplete="new-password">'
+    +'<label class="qj-lb" for="qjPw2">もう一度（確認）</label><input class="qj-in" id="qjPw2" type="password" autocomplete="new-password">'
+    +'<div class="qj-msg" id="qjMsg"></div>'
+    +'<button class="qj-go" id="qjGo">登録する</button>'
+    +'<button class="qj-sub" id="qjCancel">ちがう園・お子さまのとき（やめる）</button>'
+    +'<div class="qj-note">次からは、このメールアドレスと、いま決めたパスワードでログインします。ごきょうだいは1つのアカウントで見られます。</div>';
+}
+function qjDone(){try{sessionStorage.removeItem('wa_join');}catch(x){}}
+function wireQrJoin(ov,tok,info){
+  var tr=function(){try{langApply(ov);}catch(x){}};
+  tr();
+  var lg=document.getElementById('qjLogin');
+  if(lg)lg.onclick=function(){qjDone();try{WAPI.setTenant(info.tenantCode);}catch(e){}ov.remove();};
+  var cc=document.getElementById('qjCancel');
+  if(cc)cc.onclick=function(){qjDone();ov.remove();};
+  var go=document.getElementById('qjGo');
+  if(!go)return;
+  go.onclick=function(){
+    var em=document.getElementById('qjMail').value.replace(/^\s+|\s+$/g,''),a=document.getElementById('qjPw').value,b=document.getElementById('qjPw2').value,m=document.getElementById('qjMsg'),bt=this;
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent=langMsg('メールアドレスを正しく入れてください');return;}
+    if(a.length<8){m.textContent=langMsg('8文字以上にしてください');return;}
+    if(a!==b){m.textContent=langMsg('2つのパスワードが一致しません');return;}
+    bt.disabled=true;bt.textContent=langMsg('登録しています…');
+    WAPI.call('POST','/parent/join/accept',{token:tok,email:em,password:a}).then(function(r){
+      qjDone();
+      WAPI.setTenant(r.tenantCode);
+      login(r.email,a,function(ok){
+        ov.remove();
+        if(ok){try{tab='school';render();}catch(e){location.reload();}}
+        else location.reload();
+      });
+    }).catch(function(e){m.textContent=e.message;bt.disabled=false;bt.textContent=langMsg('登録する');});
+  };
+}
+/* 札を受け取って登録の画面を出す（URL から来たとき・アプリの中で読んだときの両方） */
+function qrJoinOpen(tok){
+  if(!QJ_TOKEN_RX.test(String(tok||''))){alert('この QR コードは、未来WA の登録用ではありません。');return;}
+  try{sessionStorage.setItem('wa_join',tok);}catch(e){}
+  if(!WAPI.enabled()){
+    /* ★本番の住所以外（見本の画面）では登録の先が無い。黙って止まらないように伝える */
+    alert('この画面では登録できません。https://mirai-wa.com で開いてください。');return;
+  }
+  qjStyle();
+  var old=document.getElementById('qjOv');if(old)old.remove();
+  var ov=document.createElement('div');ov.id='qjOv';ov.className='qj-ov';
+  ov.innerHTML='<div class="qj-box"><div class="qj-eb">未来WA（ミライワ）</div><div class="qj-h">スクールを登録する</div><div id="qjBody">確認しています…</div></div>';
+  document.body.appendChild(ov);
+  try{langApply(ov);}catch(x){}
+  WAPI.call('POST','/parent/join/info',{token:tok}).then(function(info){
+    ov.querySelector('.qj-box').innerHTML=qrJoinHTML(info);
+    wireQrJoin(ov,tok,info);
+  }).catch(function(e){
+    qjDone();
+    ov.querySelector('.qj-box').innerHTML='<div class="qj-eb">未来WA（ミライワ）</div><div class="qj-h">スクールを登録する</div>'
+      +'<div style="margin-bottom:14px;">'+esc(e.message)+'</div><button class="qj-sub" id="qjClose">閉じる</button>';
+    try{langApply(ov);}catch(x){}
+    document.getElementById('qjClose').onclick=function(){ov.remove();};
+  });
+}
+(function(){
+  var tok='';
+  try{
+    var q=new URLSearchParams(location.search),t=q.get('join');
+    if(t!==null){
+      tok=String(t).replace(/[^A-Za-z0-9_.-]/g,'').slice(0,64);
+      sessionStorage.setItem('wa_join',tok);
+      q.delete('join');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():''));
+    }else tok=sessionStorage.getItem('wa_join')||'';
+  }catch(e){}
+  if(!tok)return;
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){qrJoinOpen(tok);},60);});
+  else setTimeout(function(){qrJoinOpen(tok);},60);
+})();
+/* マイページなどに置く「QR を読み取る」。押すとカメラで読む（BarcodeDetector か jsQR）。
+   カメラが使えないときは、QR の下に書いてある URL を貼り付けられるようにする */
+function qrScanBtnHTML(){
+  qjStyle();
+  return '<button type="button" class="qj-scan" data-qjscan="1">'
+    +'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>'
+    +'<span>園の登録用 QR を読み取る</span></button>';
+}
+function qjTokenFrom(text){
+  var t=String(text||'').replace(/^\s+|\s+$/g,'');
+  var m=/[?&]join=([A-Za-z0-9_.-]+)/.exec(t);
+  return m?m[1]:(QJ_TOKEN_RX.test(t)?t:'');
+}
+var QJ_JSQR='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';
+var QJ_JSQR_SRI='sha384-hStSInNIZ8ljtOVrmrgf7zdHMapaLBWoSnPTtF0nzsybp4+LuhDz6sHuEVpWIX8o';
+function qjLoadJsQR(cb){
+  if(window.jsQR){cb(true);return;}
+  var sc=document.createElement('script');sc.src=QJ_JSQR;sc.integrity=QJ_JSQR_SRI;sc.crossOrigin='anonymous';
+  sc.onload=function(){cb(!!window.jsQR);};sc.onerror=function(){cb(false);};
+  document.head.appendChild(sc);
+}
+function qrScanOpen(){
+  qjStyle();
+  var ov=document.createElement('div');ov.className='qj-ov';ov.id='qjScan';
+  ov.innerHTML='<div class="qj-box"><div class="qj-eb">未来WA（ミライワ）</div><div class="qj-h">登録用 QR を読み取る</div>'
+    +'<video class="qj-video" id="qjVid" playsinline muted></video>'
+    +'<div class="qj-msg" id="qjSMsg" style="color:#6C6880;margin-top:8px;">QR コードを枠の中に写してください。</div>'
+    +'<label class="qj-lb" for="qjUrl">読み取れないときは、QR の下の URL を貼り付け</label><input class="qj-in" id="qjUrl" placeholder="https://mirai-wa.com/?join=…" autocapitalize="none" spellcheck="false">'
+    +'<button class="qj-go" id="qjUrlGo">この URL で登録する</button>'
+    +'<button class="qj-sub" id="qjSClose">閉じる</button></div>';
+  document.body.appendChild(ov);
+  try{langApply(ov);}catch(x){}
+  var vid=document.getElementById('qjVid'),msg=document.getElementById('qjSMsg'),stream=null,stop=false;
+  function close(){stop=true;try{if(stream)stream.getTracks().forEach(function(t){t.stop();});}catch(e){}ov.remove();}
+  function hit(text){
+    var tok=qjTokenFrom(text);
+    if(!tok){msg.textContent=langMsg('この QR コードは、未来WA の登録用ではありません。');return false;}
+    close();qrJoinOpen(tok);return true;
+  }
+  document.getElementById('qjSClose').onclick=close;
+  document.getElementById('qjUrlGo').onclick=function(){hit(document.getElementById('qjUrl').value);};
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){
+    vid.style.display='none';msg.textContent=langMsg('この端末ではカメラが使えません。URL を貼り付けてください。');return;
+  }
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false}).then(function(s){
+    if(stop){s.getTracks().forEach(function(t){t.stop();});return;}
+    stream=s;vid.srcObject=s;var p=vid.play();if(p&&p.catch)p.catch(function(){});
+    var det=null;
+    try{if('BarcodeDetector' in window)det=new window.BarcodeDetector({formats:['qr_code']});}catch(e){det=null;}
+    var cv=document.createElement('canvas'),cx=cv.getContext('2d');
+    function loop(){
+      if(stop)return;
+      if(vid.readyState<2){setTimeout(loop,200);return;}
+      if(det){
+        det.detect(vid).then(function(r){if(r&&r[0]&&hit(r[0].rawValue))return;setTimeout(loop,250);}).catch(function(){det=null;setTimeout(loop,250);});
+        return;
+      }
+      if(!window.jsQR){qjLoadJsQR(function(ok){if(!ok){msg.textContent=langMsg('読み取りの部品を読み込めませんでした。URL を貼り付けてください。');return;}setTimeout(loop,50);});return;}
+      var w=vid.videoWidth,h=vid.videoHeight,k=Math.min(1,640/Math.max(w,h));
+      cv.width=Math.round(w*k);cv.height=Math.round(h*k);
+      cx.drawImage(vid,0,0,cv.width,cv.height);
+      var r=window.jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:'dontInvert'});
+      if(r&&r.data&&hit(r.data))return;
+      setTimeout(loop,250);
+    }
+    loop();
+  }).catch(function(){
+    vid.style.display='none';msg.textContent=langMsg('カメラを使えませんでした。URL を貼り付けてください。');
+  });
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-qjscan]');if(!b)return;
+  e.preventDefault();qrScanOpen();
+});
+
 /* ══ 再設定のメールのリンクで来たとき（?reset=札&tenant=園コード・2026-11-16 安田さんのご指示）══
    ★以前の「パスワードをお忘れですか？」は画面の中だけの見本で、メールも、このリンクの画面も無かった。
    新しいパスワードを決めたら、そのままログインする（入れなかったときは、ログインの画面に案内を出す）。
@@ -9632,7 +10056,7 @@ var WA_API_OFFICIAL='https://cocoas-api-production.up.railway.app';
     sessionStorage.setItem('wa_photo_deep',JSON.stringify({key:k}));
     q.delete('photo');q.delete('key');
     history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():''));
-    if(typeof tab!=='undefined')tab='school';
+    if(typeof tab!=='undefined')tab='me';
   }catch(e){}
 })();
 
@@ -9825,6 +10249,91 @@ function waSyncWire(){
     try{seedAll();}catch(e){}
     render();
   };
+}
+
+/* ══ 特集（提携事業者の取り組み）══════════════════════
+   2026-12-01 安田さんのご判断：全保護者に同じものを出す・入稿は運営だけ（運営管理 › 未来WA › 特集）。
+   ★出すのは、サーバ（GET /parent/features）が「公開中かつ期間内」で絞って返したものだけ。画面では絞らない。
+   この2つの関数だけで完結する（タブ・ナビへの組み込みは呼ぶ側で）。
+   featureHTML(c) で入れ物を描き、wireFeature(c) がサーバから読んで中を入れる。
+   見た目のクラスは .ft- ではじめ、<style id="ftStyle"> を一度だけ差し込む。 */
+var FT={list:null,err:'',at:0,open:{}};
+function ftStyleOnce(){
+  if(document.getElementById('ftStyle'))return;
+  var st=document.createElement('style');st.id='ftStyle';
+  st.textContent=''
+    +'.ft-wrap{display:flex;flex-direction:column;gap:14px;}'
+    +'.ft-head{font-weight:800;font-size:17px;color:var(--wa-tx,#2F2B36);margin:2px 2px 0;}'
+    +'.ft-lead{font-size:12.5px;color:var(--wa-mute,#6E6878);margin:-8px 2px 0;line-height:1.7;}'
+    +'.ft-card{background:#fff;border:1px solid var(--wa-line,#E6E1EF);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(47,43,54,.04);}'
+    +'.ft-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--wa-pri-soft,#ECE8F7);}'
+    +'.ft-bd{padding:14px 16px 16px;}'
+    +'.ft-v{font-size:12px;font-weight:700;color:var(--wa-pri,#5128C8);}'
+    +'.ft-d{font-size:11.5px;color:var(--wa-mute,#6E6878);margin-left:6px;font-weight:500;}'
+    +'.ft-t{font-size:16px;font-weight:800;line-height:1.55;margin:4px 0 8px;color:var(--wa-tx,#2F2B36);}'
+    +'.ft-x{font-size:14px;line-height:1.85;white-space:pre-wrap;word-break:break-word;color:var(--wa-tx,#2F2B36);}'
+    +'.ft-x.cut{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}'
+    +'.ft-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}'
+    +'.ft-more{background:none;border:0;padding:6px 0;color:var(--wa-pri,#5128C8);font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;}'
+    +'.ft-link{display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:999px;background:var(--wa-pri,#5128C8);color:#fff;text-decoration:none;font-weight:700;font-size:13px;}'
+    +'.ft-empty{background:#fff;border:1px dashed var(--wa-line,#E6E1EF);border-radius:18px;padding:26px 18px;text-align:center;color:var(--wa-mute,#6E6878);font-size:13.5px;line-height:1.8;}';
+  document.head.appendChild(st);
+}
+function ftUrl(u){
+  u=String(u||'').trim();
+  return /^https?:\/\//i.test(u)?u:'';
+}
+function ftDate(s){
+  s=String(s||'');
+  /* 公開した時刻（publishedAt）は世界時で届くので、日本時間の日付にしてから出す（夜に公開すると前の日になっていた） */
+  if(/T/.test(s)){var d=new Date(s);if(!isNaN(d.getTime()))s=new Date(d.getTime()+9*3600000).toISOString();}
+  var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+  return m?(+m[2])+'/'+(+m[3]):'';
+}
+function ftCardHTML(f){
+  var body=String(f.body||''),long=body.length>140||body.split('\n').length>4,open=!!FT.open[f.id];
+  var img=f.image?(WAPI.base()+f.image):'',link=ftUrl(f.linkUrl);
+  return '<article class="ft-card">'
+    +(img?'<img class="ft-img" src="'+esc(img)+'" alt="" loading="lazy">':'')
+    +'<div class="ft-bd">'
+    +'<div><span class="ft-v" data-nolang="1">'+esc(f.vendor)+'</span>'+(ftDate(f.startsOn||f.publishedAt)?'<span class="ft-d">'+esc(ftDate(f.startsOn||f.publishedAt))+'</span>':'')+'</div>'
+    +'<div class="ft-t" data-nolang="1">'+esc(f.title)+'</div>'
+    +(body?'<div class="ft-x'+(long&&!open?' cut':'')+'" data-nolang="1">'+esc(body)+'</div>':'')
+    +'<div class="ft-acts">'
+    +(long?'<button type="button" class="ft-more" data-ftmore="'+esc(f.id)+'">'+(open?'とじる':'続きを読む')+'</button>':'')
+    +(link?'<a class="ft-link" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">くわしく見る ↗</a>':'')
+    +'</div></div></article>';
+}
+function featureInnerHTML(){
+  if(!WAPI.online())return '<div class="ft-empty">園とつながると、特集が見られます。</div>';
+  if(FT.err&&!FT.list)return '<div class="ft-empty">特集を読み込めませんでした。時間をおいて開き直してください。</div>';
+  if(!FT.list)return '<div class="ft-empty">読み込んでいます…</div>';
+  if(!FT.list.length)return '<div class="ft-empty">いまお届けしている特集はありません。</div>';
+  return FT.list.map(ftCardHTML).join('');
+}
+function featureHTML(c){
+  ftStyleOnce();
+  return '<section class="ft-wrap">'
+    +'<h2 class="ft-head">特集</h2>'
+    +'<div class="ft-lead">子育てに役立つ取り組みを、提携している事業者からお届けします。</div>'
+    +'<div id="ftList" class="ft-wrap">'+featureInnerHTML()+'</div>'
+    +'</section>';
+}
+function ftPaint(){
+  var el=document.getElementById('ftList');if(!el)return;
+  el.innerHTML=featureInnerHTML();
+  try{langApply(el);}catch(e){}
+  Array.prototype.forEach.call(el.querySelectorAll('[data-ftmore]'),function(b){b.onclick=function(){
+    var id=b.getAttribute('data-ftmore');FT.open[id]=!FT.open[id];ftPaint();};});
+}
+function wireFeature(c){
+  ftPaint();
+  if(!WAPI.online())return;
+  /* 開くたびに聞き直す。ただし1分以内に読んだものはそのまま使う */
+  if(FT.list&&Date.now()-FT.at<60000)return;
+  WAPI.call('GET','/parent/features').then(function(j){
+    FT.list=(j&&Array.isArray(j.features))?j.features:[];FT.err='';FT.at=Date.now();ftPaint();
+  },function(e){FT.err=(e&&e.message)||'x';ftPaint();});
 }
 
 /* ---- boot ---- */
