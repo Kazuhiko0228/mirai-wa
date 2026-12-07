@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.miraiwa.app",
+      "sha256_cert_fingerprints": [
+        "CC:FC:75:70:6A:A6:8F:25:FC:A2:5D:56:73:35:DB:C4:ED:1E:B0:78:D2:78:6B:F1:B9:B6:20:D1:D6:04:E2:68"
+      ]
+    }
+  }
+]
